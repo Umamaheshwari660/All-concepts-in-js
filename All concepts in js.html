@@ -1,0 +1,328 @@
+<!-- 1.What is variable. -->
+Ans:A variable in JavaScript is like a container or box used to store data.
+as numbers, text, or any other information — so that you can use it later in your program.
+
+You create a variable using keywords like:
+
+var
+
+let
+
+const
+
+
+<!-- var -->
+var=var can be redeclared
+var a="string"
+console.log(a)     //Redeclaration
+var a="some"       //Reassign
+console.log(a)
+var a="double"
+console.log(a)
+     
+
+
+<!-- let -->
+
+let=let cannot be redeclared in the same scope
+let a="string"     /Redeclaration not possible
+console.log(a)       //Reassign possible
+let b="some"       
+console.log(b)      //Error:identifier "a" has already taken
+a="double"         
+console.log(a)
+
+
+
+<!-- const -->
+
+const=const cant be redeclared in the same scope
+const b="React"   //redeclaration,
+console.log(b)    //Reassignment
+
+const b="Node"
+console.log(b)                //Error:assignment to a const varable
+
+
+
+
+Example in JavaScript:
+let name = "Uma";
+console.log(name);
+
+
+Here:
+
+let → used to declare a variable
+
+name → variable name
+
+"Uma" → value stored inside the variable
+
+Output:
+
+Uma
+
+
+You write “Sugar” on one jar and put sugar inside it.
+
+The label (“Sugar”) is the variable name.
+
+The sugar inside the jar is the value stored in that variable.
+
+
+<!-- 2.What is ES6. -->
+Ans:ES6 (also called ECMAScript 2015) is a major update to JavaScript that added 
+many new features to make coding easier, cleaner, and more powerful.
+
+Before ES6, JavaScript had fewer features, so developers had to write more code. 
+ES6 introduced new ways to write code that are simpler and faster.
+
+⚙️ Main Features of ES6:
+
+let and const → new ways to declare variables
+
+let name = "Uma";   // changeable
+const pi = 3.14;    // fixed value
+
+
+Arrow functions → shorter way to write functions
+
+const greet = () => console.log("Hello!");
+
+
+Template literals → easy string formatting
+
+let name = "Uma";
+console.log(`Welcome, ${name}!`);
+
+
+Default parameters
+
+function add(a = 5, b = 10) {
+  return a + b;
+}
+console.log(add()); // 15
+
+
+Classes → for object-oriented programming
+
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+  greet() {
+    console.log(`Hello, ${this.name}`);
+  }
+}
+
+const user = new Person("Uma");
+user.greet(); // Hello, Uma
+
+
+Modules → import and export code between files
+
+// file1.js
+export const name = "Uma";
+
+// file2.js
+import { name } from "./file1.js";
+console.log(name);
+
+🌍 Daily Life Example:
+
+Imagine you have an old phone that can only make calls and send texts (old JavaScript).
+Then you buy a new smartphone with many new features — camera, apps, internet, and more (ES6).
+
+➡️ ES6 is like the new version of JavaScript with modern features that make development much easier and smarter.
+
+
+Simple Definition:
+
+<!-- 3.A callback is a function that is called back after the main function finishes its work. -->
+
+🧩 Example 1 — Basic Callback
+function greet(name, callback) {
+  console.log("Hello, " + name);
+  callback(); // calling the function passed as argument
+}
+
+function sayBye() {
+  console.log("Goodbye!");
+}
+
+greet("Uma", sayBye);
+
+
+🟢 Output:
+
+Hello, Uma
+Goodbye!
+
+
+✅ Here:
+
+sayBye is passed as a callback to greet
+
+It runs after the greeting message
+
+<!-- 4.What is Destructuring in JavaScript? -->
+
+Destructuring means unpacking (extracting) values from arrays or objects and
+storing them in separate variables easily.
+
+
+Example 1 — Array Destructuring
+let fruits = ["apple", "banana", "mango"];
+
+// Destructuring
+let [first, second, third] = fruits;
+
+console.log(first);  // apple
+console.log(second); // banana
+console.log(third);  // mango
+
+
+✅ Instead of:
+
+let first = fruits[0];
+let second = fruits[1];
+let third = fruits[2];
+
+
+You can use destructuring for a shorter and cleaner code.
+
+🧩 Example 2 — Object Destructuring
+let user = { name: "Uma", age: 21, city: "Chennai" };
+
+// Destructuring
+let { name, age, city } = user;
+
+console.log(name); // Uma
+console.log(age);  // 21
+console.log(city); // Chennai
+
+
+1️⃣ Global Scope
+💬 Simple Explanation:
+
+A global scope variable is declared outside any function or block,
+so it can be accessed anywhere in the program.
+
+🧩 Example:
+let name = "Uma";  // global variable
+
+function showName() {
+  console.log(name);  // ✅ accessible
+}
+
+showName();
+console.log(name);    // ✅ accessible
+
+🏡 Daily Life Example:
+
+Your Wi-Fi router at home is global —
+everyone in the house can use it, no matter which room they are in. 🌐
+
+🟠 2️⃣ Block Scope
+💬 Simple Explanation:
+
+Variables declared using let or const inside { }
+can be used only inside that block.
+
+🧩 Example:
+{
+  let city = "Chennai";
+  console.log(city); // ✅ inside block
+}
+
+console.log(city);   // ❌ Error: city is not defined
+
+🏡 Daily Life Example:
+
+A lunch box kept inside your bag 🎒 —
+you can use it only when you open the bag, not from outside.
+
+🔵 3️⃣ Function Scope
+💬 Simple Explanation:
+
+Variables declared inside a function can be used only inside that function.
+
+🧩 Example:
+function greet() {
+  let message = "Hello Uma!";
+  console.log(message); // ✅ inside function
+}
+
+greet();
+console.log(message); // ❌ Error: message not defined
+
+🏡 Daily Life Example:
+
+Your kitchen utensils are used only in the kitchen,
+not in the living room 🍳🏠 — same as function scope.
+
+🟣 4️⃣ Lexical Scope
+💬 Simple Explanation:
+
+A child function can access variables from its parent function
+(because of how functions are defined inside each other).
+
+🧩 Example:
+function outer() {
+  let fruit = "Apple";
+
+  function inner() {
+    console.log(fruit); // ✅ inner can access outer
+  }
+
+  inner();
+}
+
+outer();
+
+🏡 Daily Life Example:
+
+A child can use things from their parent’s home 🏡 —
+like food or clothes — because they live inside that scope.
+
+🟤 5️⃣ Closure Scope
+💬 Simple Explanation:
+
+A closure happens when a function remembers and uses variables
+from its outer function, even after the outer function has finished running.
+
+🧩 Example:
+function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner; // return inner function
+}
+
+let counter = outer(); // outer runs once
+counter(); // 1
+counter(); // 2
+counter(); // 3
+
+
+✅ The inner() function remembers the count variable
+even after outer() is finished — this is a closure.
+
+🏡 Daily Life Example:
+
+You get keys from your old house 🔑 —
+even if you move away (outer function done),
+you can still access things inside that house using the key (closure).
+
+🧭 Summary Table
+Scope Type	Where Declared	Accessible Where?	Example Keyword
+Global	Outside all blocks/functions	Everywhere	var, let, const
+Block	Inside { }	Inside that block only	let, const
+Function	Inside a function	Inside that function	var, let, const
+Lexical	Function inside another	Inner function can access outer	—
+Closure	Returned inner function	Remembers outer variables	—
